@@ -1,0 +1,39 @@
+/*
+ * Promote popup-content to a flex column so the textarea fills it via flex: 1.
+ * Without this, height: 100% / flex: 1 don't resolve reliably inside a block
+ * flex-item.
+ */
+.popup-content:has(.chat-log-preview-textarea) {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-log-preview-textarea {
+    flex: 1;
+    /* height: auto beats text_pole's height: fit-content, which otherwise
+       wins and caps the textarea at content height regardless of flex: 1. */
+    height: auto;
+    min-height: 0;
+    /* Zero out text_pole's margin: 5px 0 — any margin here bleeds outside
+       the flex boundary and adds phantom space above the controls. */
+    margin: 0;
+    padding: 2px 0;
+
+    /* Make the textarea seamless — no box-within-a-box. */
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--SmartThemeBodyColor);
+
+    resize: none;
+    font-family: monospace;
+    font-size: 0.875em;
+    line-height: 1.5;
+    /* pre-wrap preserves explicit newlines but wraps long lines so they don't
+       run off-screen. pre (no wrap) caused the horizontal scroll mess. */
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
