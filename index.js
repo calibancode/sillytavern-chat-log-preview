@@ -11,7 +11,7 @@ const BUTTON_HTML = `<div title="Preview chat log as plain text" class="${BUTTON
  * @param {JQuery} $wrapper
  */
 function addButtonToWrapper($wrapper) {
-    const $btnGroup = $wrapper.find('.flex-container.gap10px').first();
+    const $btnGroup = $wrapper.find('.exportRawChatButton').parent();
     if ($btnGroup.length && !$btnGroup.find(`.${BUTTON_CLASS}`).length) {
         $btnGroup.prepend(BUTTON_HTML);
     }
