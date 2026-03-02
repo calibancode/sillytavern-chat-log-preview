@@ -13,7 +13,7 @@ const BUTTON_HTML = `<div title="Preview chat log as plain text" class="${BUTTON
 function addButtonToWrapper($wrapper) {
     const $btnGroup = $wrapper.find('.flex-container.gap10px').first();
     if ($btnGroup.length && !$btnGroup.find(`.${BUTTON_CLASS}`).length) {
-        $btnGroup.find('.PastChat_cross').before(BUTTON_HTML);
+        $btnGroup.prepend(BUTTON_HTML);
     }
 }
 
