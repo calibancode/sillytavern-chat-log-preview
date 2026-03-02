@@ -1,6 +1,7 @@
 import { characters, this_chid, getRequestHeaders } from '../../../../script.js';
 import { selected_group } from '../../../group-chats.js';
 import { Popup, POPUP_TYPE, POPUP_RESULT } from '../../../popup.js';
+import { copyText } from '../../../utils.js';
 
 const MODULE_NAME = 'chat-log-preview';
 const BUTTON_CLASS = 'chat_log_preview_btn';
@@ -74,12 +75,17 @@ async function showChatLogPreview(filename) {
         onClosing: async (p) => {
             if (p.result === POPUP_RESULT.AFFIRMATIVE) {
                 try {
-                    await navigator.clipboard.writeText(text);
-                    toastr.info('Copied!', '', { timeOut: 2000 });
-                } catch (err) {
-                    console.error(`[${MODULE_NAME}] clipboard write failed:`, err);
-                    toastr.error('Failed to copy to clipboard.');
+                    await copyText(text);
+                } catch {
+                    // Clipboard API needs a live user-gesture context, which is
+                    // lost by the time an async onClosing fires in Firefox.
+                    // Fall back to selecting the textarea and execCommand.
+                    const ta = $textarea[0];
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.setSelectionRange(0, 0);
                 }
+                toastr.info('Copied!', '', { timeOut: 2000 });
                 return false; // keep popup open after copying
             }
             return true; // allow close for Cancel

@@ -17,20 +17,11 @@
     /* Zero out text_pole's margin: 5px 0 — any margin here bleeds outside
        the flex boundary and adds phantom space above the controls. */
     margin: 0;
-    padding: 2px 0;
-
-    /* Make the textarea seamless — no box-within-a-box. */
-    border: none;
-    border-radius: 0;
-    background-color: transparent;
-    color: var(--SmartThemeBodyColor);
 
     resize: none;
     font-family: monospace;
     font-size: 0.875em;
     line-height: 1.5;
-    /* pre-wrap preserves explicit newlines but wraps long lines so they don't
-       run off-screen. pre (no wrap) caused the horizontal scroll mess. */
     white-space: pre-wrap;
     word-break: break-word;
     overflow-y: auto;
